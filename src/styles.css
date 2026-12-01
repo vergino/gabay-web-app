@@ -180,3 +180,149 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); o
   .map-picker-wrap { height: 300px; }
   .place-result-actions { flex-direction: column; }
 }
+
+/* Map-pin precision controls and clean symbol navigation */
+.gabay-pin-icon { background: transparent; border: 0; }
+.gabay-pin { display: block; width: 22px; height: 22px; margin: 2px auto 0; background: #2563eb; border: 3px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.gabay-pin::after { content: ""; display: block; width: 6px; height: 6px; margin: 5px; border-radius: 50%; background: #fff; }
+.map-pick-popup { min-width: 190px; }
+.map-pick-popup em { color: #475569; font-size: 10px; font-style: normal; }
+.pin-details { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.pin-address { color: var(--text); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.pin-coordinates { display: flex; flex-direction: column; gap: 3px; color: var(--muted); font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.tabs .tab { gap: 2px; min-height: 54px; }
+.tabs .tab-icon { display: block; font-size: 21px; line-height: 1.1; font-family: Arial, sans-serif; }
+.tabs .tab-label { display: block; font-size: 10px; line-height: 1.2; }
+.theme-toggle { min-width: 42px; width: 42px; padding: 0 !important; font-size: 22px; line-height: 1; }
+.map-picker-wrap .leaflet-container { touch-action: pan-x pan-y; }
+
+
+/* Map screen presentation; travel-mode selection lives in the Routes screen. */
+.home-topline { display:flex; align-items:center; justify-content:flex-end; gap:10px; }
+.home-map-wrap { min-height:260px; }
+.home-personal-vehicle-mode .home-map-wrap { min-height:300px; }
+.home-personal-vehicle-mode .map-wrap { border-radius:18px; }
+.home-personal-vehicle-mode .nav-guidance { border-radius:12px; background:#123f32; }
+.home-picked-location { display:flex; flex-direction:column; gap:6px; padding:12px; }
+.home-picked-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.home-picked-heading span { color:var(--muted); font-size:11px; }
+.home-picked-location p { margin:0; font-size:12px; overflow-wrap:anywhere; }
+.home-picked-location small { color:var(--muted); font-family:ui-monospace,monospace; font-size:10px; }
+.map-location-button { position:absolute; z-index:600; right:12px; bottom:24px; width:42px; height:42px; border:1px solid rgba(0,0,0,.15); border-radius:50%; background:var(--surface); color:var(--primary); box-shadow:0 2px 8px rgba(0,0,0,.2); font-size:26px; line-height:1; cursor:pointer; }
+.home-map-hint { display:flex; flex-direction:column; gap:2px; padding:5px 2px 9px; }
+.home-map-hint strong { font-size:12px; }
+.home-map-hint span { color:var(--muted); font-size:11px; }
+@media (max-height:700px) { .home-personal-vehicle-mode .home-map-wrap { min-height:210px; } }
+
+/* Commute fare comparison */
+.commute-fares { display:flex; flex-direction:column; gap:12px; }
+.commute-fares-header { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.commute-fares-header h3 { margin:0 0 3px; font-size:17px; }
+.commute-fares-header p { margin:0; }
+.fare-category-field { display:flex; flex-direction:column; gap:6px; font-size:12px; font-weight:600; color:var(--text); }
+.fare-category-field select { font-size:13px; font-weight:400; }
+.fare-category-field small { color:var(--muted); font-weight:400; }
+.fare-estimate-list { display:flex; flex-direction:column; gap:8px; }
+.fare-estimate { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 12px; border:1px solid var(--border); border-radius:11px; background:var(--surface-2); }
+.fare-estimate-copy { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.fare-estimate-copy strong { font-size:13px; }
+.fare-estimate-copy span { color:var(--muted); font-size:11px; line-height:1.35; }
+.fare-estimate-price { flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:1px; }
+.fare-estimate-price strong { font-size:19px; white-space:nowrap; }
+.fare-estimate-price span, .fare-estimate-price small { color:var(--muted); font-size:10px; white-space:nowrap; }
+.fare-notice { padding:10px 11px; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:9px; background:var(--surface); }
+.fare-notice strong { font-size:12px; }
+.fare-notice p { margin:4px 0 0; font-size:11px; line-height:1.45; color:var(--muted); }
+.fare-source { margin:0; color:var(--muted); font-size:10px; line-height:1.45; }
+@media (max-width:360px) { .fare-estimate { align-items:flex-start; } .fare-estimate-price strong { font-size:17px; } }
+
+/* Selected commute option and mapped boarding/alighting guidance */
+.fare-estimate-select { width:100%; color:var(--text); font:inherit; text-align:left; cursor:pointer; transition:border-color .15s ease, box-shadow .15s ease; }
+.fare-estimate-select:hover { border-color:var(--primary); }
+.fare-estimate-select.selected { border-color:var(--primary); box-shadow:0 0 0 1px var(--primary); background:var(--surface); }
+.fare-estimate-copy small { color:var(--primary); font-size:10px; font-weight:600; }
+.transit-detail { display:flex; flex-direction:column; gap:10px; padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+.transit-detail h4 { margin:2px 0 0; font-size:15px; }
+.transit-detail-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.transit-stop-kicker { display:block; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.07em; }
+.transit-route-meta { margin:0; color:var(--muted); font-size:11px; line-height:1.45; }
+.transit-stop-sequence { display:flex; flex-direction:column; gap:8px; }
+.transit-stop-card { display:flex; flex-direction:column; gap:3px; padding:10px; border:1px solid var(--border); border-radius:10px; background:var(--surface-2); }
+.transit-stop-card strong { font-size:13px; }
+.transit-stop-card > span:not(.transit-stop-kicker) { font-size:11px; color:var(--muted); line-height:1.4; }
+.transit-stop-card small { color:var(--muted); font-size:10px; }
+.transit-stop-card .transit-stop-coords { font-family:ui-monospace,monospace; }
+.transit-stop-middle { display:flex; align-items:center; gap:8px; padding:0 12px; color:var(--muted); font-size:11px; }
+.transit-stop-connector { height:18px; width:2px; margin-left:8px; background:var(--border); }
+.transit-intermediate-list { margin:0 0 0 28px; padding:0 0 0 14px; color:var(--muted); font-size:11px; line-height:1.6; }
+.transit-confirmation { border-left-color:var(--green); }
+.transit-detail-warning { border-color:var(--border); background:var(--error-bg); }
+.transit-detail-warning p { margin:4px 0; color:var(--text); font-size:11px; line-height:1.45; }
+.transit-detail-warning small { color:var(--muted); font-size:10px; }
+.transit-candidate-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.transit-candidate-grid > div { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.transit-candidate-grid > div > strong { font-size:11px; }
+.transit-candidate-grid > div > small { color:var(--muted); font-size:10px; }
+.transit-candidate { display:flex; flex-direction:column; gap:2px; padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--surface-2); min-width:0; }
+.transit-candidate span { font-size:11px; overflow-wrap:anywhere; }
+.transit-candidate small { color:var(--muted); font-size:10px; }
+.transit-map-legend { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0; color:var(--muted); font-size:10px; line-height:1.45; }
+.legend-dot { display:inline-block; width:9px; height:9px; border-radius:50%; border:1px solid #fff; }
+.legend-dot.board { background:#16845b; }
+.legend-dot.alight { background:#d32f2f; }
+.legend-dot.intermediate { background:#e0a000; }
+@media (max-width:380px) { .transit-candidate-grid { grid-template-columns:1fr; } .fare-estimate-select { align-items:flex-start; } }
+
+.legend-dot.candidate { background:#e0a000; }
+
+/* Keep the selected commute stop itinerary visible below sticky app navigation. */
+.transit-stop-details-anchor {
+  scroll-margin-top: 88px;
+}
+
+/* Selecting a fare returns the commuter to the map and its stop markers. */
+.map-picker-scroll-target { scroll-margin-top: 88px; }
+
+
+/* Travel-mode selector belongs to Routes, not the Map tab. */
+.route-mode-card { display:flex; flex-direction:column; gap:11px; }
+.route-mode-copy h3 { margin:0 0 3px; font-size:15px; }
+.route-mode-copy p { margin:0; }
+.route-mode-options { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.route-mode-options button { display:flex; align-items:center; gap:9px; min-width:0; min-height:72px; padding:10px; border:1px solid var(--border); border-radius:11px; background:var(--surface-2); color:var(--text); text-align:left; cursor:pointer; }
+.route-mode-options button.selected { border-color:var(--primary); background:var(--surface); box-shadow:0 0 0 1px var(--primary); }
+.route-mode-options button > span:last-child { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.route-mode-options button strong { font-size:12px; line-height:1.25; }
+.route-mode-options button small { color:var(--muted); font-size:10px; line-height:1.35; }
+.route-mode-icon, .route-mode-vehicle-icon { flex:0 0 25px; width:25px; height:25px; display:block; color:var(--primary); }
+.route-mode-vehicle-icon { display:block; }
+@media (max-width:360px) { .route-mode-options { grid-template-columns:1fr; } .route-mode-options button { min-height:60px; } }
+
+/* AI chat image attachments */
+.chat-composer { align-items: center; }
+.chat-composer > input:not([type="file"]) { min-width: 0; flex: 1; }
+.chat-file-input { display: none; }
+.chat-image { display: block; width: min(100%, 260px); max-height: 220px; object-fit: contain; border-radius: 10px; margin-bottom: 8px; }
+.chat-image-preview { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid var(--border); background: var(--surface); }
+.chat-image-preview img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; }
+.chat-image-preview > div { min-width: 0; display: flex; flex-direction: column; font-size: 12px; overflow-wrap: anywhere; }
+.chat-error, .chat-privacy-hint { margin: 0; padding: 4px 12px; color: var(--muted); font-size: 11px; }
+.chat-error { color: #c62828; }
+
+/* Persistent route planning and expanded commuter profile */
+.profile-page { padding-bottom: 28px; }
+.profile-hero { display:flex; align-items:center; gap:16px; padding:18px; }
+.profile-avatar-wrap { position:relative; width:88px; height:88px; flex:none; }
+.profile-avatar { width:88px; height:88px; border-radius:50%; object-fit:cover; border:3px solid var(--surface-2); display:grid; place-items:center; }
+.profile-avatar-placeholder { background:var(--surface-2); color:var(--primary); font-size:34px; font-weight:700; }
+.avatar-edit { position:absolute; right:-2px; bottom:-2px; width:30px; height:30px; border-radius:50%; border:2px solid var(--surface); background:var(--primary); color:var(--on-primary); cursor:pointer; }
+.profile-hero-copy { min-width:0; }
+.profile-photo-link { padding:6px 0 0; font-size:12px; }
+.profile-details { display:flex; flex-direction:column; gap:12px; }
+.profile-section-title { margin:0; font-size:15px; }
+.profile-setting { margin:0; }
+.profile-setting span { display:flex; flex-direction:column; gap:3px; }
+.profile-trip { margin:8px 0; }
+.profile-test-results { margin-top:10px; display:flex; flex-direction:column; gap:6px; }
+.logout-button { background:#b3261e; color:#fff; }
+.visually-hidden { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0,0,0,0) !important; white-space:nowrap !important; border:0 !important; }

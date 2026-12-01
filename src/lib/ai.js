@@ -41,15 +41,13 @@ export function respond(raw) {
     case Intent.ROUTE: {
       if (!dest) return `Saan po ang pupuntahan? Available: ${destinations.map((d) => d.name).join(", ")}.`;
       const routes = findRoutes(dest);
-      if (!routes.length) return `Open the Route tab to calculate an OpenStreetMap road route. Available places: ${destinations.map((d) => d.name).join(", ")}.`;
-      return `I can show a mapped road route to ${dest.name}. Open the Route tab, choose your starting point, then tap Find route. The route estimate comes from OpenStreetMap road data.`;
+      if (!routes.length) return `Open the Routes tab to calculate an OpenStreetMap road route. Available places: ${destinations.map((d) => d.name).join(", ")}.`;
+      return `I can show a mapped route to ${dest.name}. Open the Routes tab, choose Commute or Personal Vehicle, set your starting point, then use the matching route button. Personal Vehicle shows an estimated drive time and lets you start navigation on the Map screen.`;
     }
 
     case Intent.FARE: {
       if (!dest) return `Para saan ang fare? Available places: ${destinations.map((d) => d.name).join(", ")}.`;
-      const routes = findRoutes(dest);
-      if (!routes.length) return `I do not have verified public-transport fare data for ${dest.name}. Open Route to view a mapped road route; its driving estimate is not a transit fare.`;
-      return `Wala pa akong verified fare data papuntang ${dest.name}.` ;
+      return `For ${dest.name}, open the Routes tab, set your starting point, then choose Commute and tap Calculate commute route & fares. GABAY can compare estimated traditional/modern jeepney, ordinary/air-conditioned city bus, and UV Express fares. The estimates use mapped road distance; they do not confirm the actual PUV line, transfers, or boarding points.`;
     }
 
     case Intent.NEARBY:
